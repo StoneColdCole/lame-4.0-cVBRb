@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="UserMacros">
+    <HaveMpg123>true</HaveMpg123>
+    <Mpg123Root>$(MSBuildThisFileDirectory)mpg123\$(Platform)\</Mpg123Root>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <BuildMacro Include="HaveMpg123">
+      <Value>$(HaveMpg123)</Value>
+    </BuildMacro>
+    <BuildMacro Include="Mpg123Root">
+      <Value>$(Mpg123Root)</Value>
+    </BuildMacro>
+  </ItemGroup>
+
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PreprocessorDefinitions Condition="'$(HaveMpg123)' == 'true'">
+        HAVE_MPG123;MPG123_STATIC;%(PreprocessorDefinitions)
+      </PreprocessorDefinitions>
+
+      <AdditionalIncludeDirectories Condition="'$(HaveMpg123)' == 'true'">
+        $(Mpg123Root);%(AdditionalIncludeDirectories)
+      </AdditionalIncludeDirectories>
+    </ClCompile>
+
+    <Link>
+      <AdditionalLibraryDirectories Condition="'$(HaveMpg123)' == 'true'">
+        $(Mpg123Root);%(AdditionalLibraryDirectories)
+      </AdditionalLibraryDirectories>
+
+      <AdditionalDependencies Condition="'$(HaveMpg123)' == 'true'">
+        mpg123.lib;Shlwapi.lib;%(AdditionalDependencies)
+      </AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+</Project>
